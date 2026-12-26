@@ -60,8 +60,9 @@ table{border-collapse:collapse;width:100%}td{border-bottom:1px solid var(--line)
 </table>
 <h2>Toren dan septic tank</h2>
 <table>
-<tr><td>Dudukan</td><td>Besi, 4 kaki, tinggi 2 m, 1,8 × 1,8 m, 1 m di belakang rumah sudut kiri. Kaki punya pondasi sendiri</td></tr>
-<tr><td>Kotak cor</td><td>1,5 × 1,5 m, tinggi 1 m, dengan lubang kuras dan pipa udara</td></tr>
+<tr><td>Kotak cor</td><td>2 × 2 m, tinggi 1 m, dinding bata berkolom beton di tiap sudut, tutup beton bertulang, lubang kuras dan pipa udara. 1 m di belakang rumah sudut kiri</td></tr>
+<tr><td>Dudukan</td><td>Besi, 4 kaki, tinggi 2 m, 1,8 × 1,8 m, di atas kotak cor tepat di kolom sudut</td></tr>
+<tr><td>Tinggi toren</td><td>Dasar toren 3 m dari tanah (1 m di atas lantai rumah). Perlu pompa pendorong untuk keran dan shower</td></tr>
 </table>
 <h2>Ukuran tiang yang disarankan</h2>
 <table>
@@ -244,16 +245,17 @@ const py=z=>ry(z)-.18;
 }
 // dudukan toren besi + kotak cor septic tank, 1 m di belakang, sudut kiri
 {const besi=mat(0x3f4a55),cor=mat(0xa7a69f),oranye=mat(0xe07b1a),pipa=mat(0x8c8f94);
- const x1=0,x2=1.8,z1=11,z2=12.8;
- for(const x of [x1,x2])for(const z of [z1,z2]){box(G.tetap,x-.1,x+.1,-2,-1.9,z-.1,z+.1,cor);box(G.tetap,x-.04,x+.04,-1.9,0,z-.04,z+.04,besi);}
- for(const y of [-.95,-.08]){for(const z of [z1,z2])beam(G.tetap,[x1,y,z],[x2,y,z],.07,besi);for(const x of [x1,x2])beam(G.tetap,[x,y,z1],[x,y,z2],.07,besi);}
- for(const z of [z1,z2])beam(G.tetap,[x1,-.95,z],[x2,-.08,z],.04,besi);for(const x of [x1,x2])beam(G.tetap,[x,-.95,z1],[x,-.08,z2],.04,besi);
- for(let x=.3;x<1.6;x+=.3)beam(G.tetap,[x,-.02,z1],[x,-.02,z2],.07,besi);
- const t=new THREE.Mesh(new THREE.CylinderGeometry(.55,.55,1.2,28),oranye);t.position.set(X(.9),.62,Z(11.9));G.tetap.add(t);
- box(G.tetap,.15,1.65,-2,-1,11.15,12.65,cor);box(G.tetap,.3,.8,-1,-.95,11.3,11.8,besi);
- beam(G.tetap,[1.5,-1,12.45],[1.5,.4,12.45],.07,pipa);
- beam(G.tetap,[.7,-.05,7.9],[.7,-.6,7.9],.11,pipa);beam(G.tetap,[.7,-.6,7.9],[.7,-1.15,11.2],.11,pipa);
- label(G.ukur,'Toren di dudukan besi 2 m',.9,1.7,11.9,.85);label(G.ukur,'Septic tank cor 1 m',.9,-1.4,13.1,.85);
+ // kotak cor 2 x 2 x 1 m, dudukan besi 2 m berdiri di atasnya
+ const x1=.1,x2=1.9,z1=11.1,z2=12.9;
+ box(G.tetap,0,2,-2,-1,11,13,cor);box(G.tetap,.75,1.25,-1,-.95,12.25,12.75,besi);
+ for(const x of [x1,x2])for(const z of [z1,z2]){box(G.tetap,x-.09,x+.09,-1,-.97,z-.09,z+.09,besi);box(G.tetap,x-.04,x+.04,-1,1,z-.04,z+.04,besi);}
+ for(const y of [0,.92]){for(const z of [z1,z2])beam(G.tetap,[x1,y,z],[x2,y,z],.07,besi);for(const x of [x1,x2])beam(G.tetap,[x,y,z1],[x,y,z2],.07,besi);}
+ for(const z of [z1,z2])beam(G.tetap,[x1,-1,z],[x2,.92,z],.04,besi);for(const x of [x1,x2])beam(G.tetap,[x,-1,z1],[x,.92,z2],.04,besi);
+ for(let x=.4;x<1.8;x+=.3)beam(G.tetap,[x,.97,z1],[x,.97,z2],.07,besi);
+ const t=new THREE.Mesh(new THREE.CylinderGeometry(.55,.55,1.2,28),oranye);t.position.set(X(1),1.61,Z(12));G.tetap.add(t);
+ beam(G.tetap,[1.6,-1,12.5],[1.6,1.4,12.5],.07,pipa);
+ beam(G.tetap,[.7,-.05,7.9],[.7,-.6,7.9],.11,pipa);beam(G.tetap,[.7,-.6,7.9],[.7,-1.15,11.05],.11,pipa);
+ label(G.ukur,'Dasar toren 3 m dari tanah',1,2.6,12,.85);label(G.ukur,'Septic tank 2 × 2 × 1 m',1,-1.5,13.3,.85);
 }
 const on={listrik:false,plafon:false,atap:true,dinding:true};let view='iso';
 function apply(){G.listrik.visible=G.lbll.visible=on.listrik;G.plafon.visible=on.plafon;const plan=view==='lt'||view==='mz';

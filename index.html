@@ -36,8 +36,9 @@ table{border-collapse:collapse;width:100%}td{border-bottom:1px solid var(--line)
 </style>
 <h2>Pembagian ruang lantai utama</h2>
 <table>
+<tr><td>Depan (tambahan)</td><td>Teras 5,4 × 1,5 m, terpisah dari petak utama, atap sendiri; tangga naik dari kiri ke kanan</td></tr>
 <tr><td>Kiri</td><td>Satu kamar besar (utama + anak, tanpa sekat) ±2,7 × 6,7 m</td></tr>
-<tr><td>Kanan depan</td><td>Teras ±2,7 × 1,5 m, tangga naik dari samping kanan; lalu pintu dan ruang tamu</td></tr>
+<tr><td>Kanan depan</td><td>Ruang tamu dan pintu masuk</td></tr>
 <tr><td>Kanan tengah</td><td>Ruang keluarga, lapang tanpa tangga</td></tr>
 <tr><td>Sisi kanan belakang</td><td>Tangga ke mezanin di sisi dinding kanan, naik ke arah belakang</td></tr>
 <tr><td>Belakang kiri</td><td>KM/WC ±1,4 × 1,6 m di bawah mezanin, ruang makan</td></tr>
@@ -97,13 +98,22 @@ for(const x of xs)for(const z of zs){box(G.tetap,x-.15,x+.15,-2,-1.8,z-.15,z+.15
 for(const x of xs)box(G.tetap,x-.05,x+.05,-.25,-.05,0,10,M.balok);
 for(const z of zs)box(G.tetap,0,5.4,-.25,-.05,z-.05,z+.05,M.balok);
 for(let x=0;x<5.4;x+=.2)box(G.lantai,x+.005,Math.min(x+.195,5.4),-.05,0,0,10,M.lantai);
-// tangga samping kanan dan bordes di depan pintu teras
+// teras terpisah di depan petak utama, tangga naik dari kiri ke kanan
 function rail(g,a,b,y){const L=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.ceil(L/.3);for(let i=0;i<=n;i++){const x=a[0]+(b[0]-a[0])*i/n,z=a[1]+(b[1]-a[1])*i/n;box(g,x-.025,x+.025,y,y+.9,z-.025,z+.025,M.balok);}beam(g,[a[0],y+.92,a[1]],[b[0],y+.92,b[1]],.07,M.tiang);}
-box(G.tetap,5.4,6.35,-.1,0,.2,1.2,M.lantai);for(const z of [.25,1.15])box(G.tetap,6.25,6.33,-2,-.1,z-.04,z+.04,M.tiang);
-for(let i=0;i<9;i++){const y=-(i+1)*2/10,z=1.2+i*.25;box(G.tetap,5.45,6.3,y-.05,y,z,z+.27,M.balok);}
-for(const x of [5.45,6.3])beam(G.tetap,[x,-2,3.7],[x,0,1.2],.08,M.tiang);
-beam(G.tetap,[6.3,-1.1,3.7],[6.3,.9,1.2],.06,M.tiang);rail(G.tetap,[6.31,.2],[6.31,1.2],0);rail(G.tetap,[5.4,.23],[6.31,.23],0);
-rail(G.tetap,[2.75,.04],[5.36,.04],0);rail(G.tetap,[5.36,.04],[5.36,.2],0);rail(G.tetap,[5.36,1.25],[5.36,1.5],0);
+// teras: tiang, balok, lantai, dan atap sendiri
+for(const x of [0,1.7,3.4,5.4]){box(G.tetap,x-.15,x+.15,-2,-1.8,-1.65,-1.35,M.beton);box(G.tetap,x-.075,x+.075,-1.8,-.05,-1.575,-1.425,M.tiang);}
+for(const z of [-1.5,-.06])box(G.tetap,0,5.4,-.25,-.05,z-.05,z+.05,M.balok);
+for(const x of [0,1.7,3.4,5.4])box(G.tetap,x-.05,x+.05,-.25,-.05,-1.5,0,M.balok);
+box(G.tetap,0,5.4,-.05,0,-1.5,0,M.lantai);
+for(const x of [0,3.4,5.4]){box(G.tetap,x-.055,x+.055,0,1.95,-1.555,-1.445,M.tiang);}
+box(G.tetap,0,5.4,1.9,2,-1.55,-1.45,M.balok);
+{const a=Math.atan(.3/1.7),r=new THREE.Mesh(new THREE.BoxGeometry(5.8,.03,Math.hypot(1.7,.3)),M.atap);r.position.set(0,2.17,Z(-.85));r.rotation.x=a;G.atap.add(r);}
+rail(G.tetap,[.04,-1.46],[2.3,-1.46],0);rail(G.tetap,[3.36,-1.46],[5.36,-1.46],0);rail(G.tetap,[.04,-1.46],[.04,-.05],0);rail(G.tetap,[5.36,-1.46],[5.36,-.05],0);
+// bordes dan tangga (kiri ke kanan)
+box(G.tetap,2.3,3.35,-.1,0,-2.4,-1.5,M.lantai);for(const x of [2.35,3.3])box(G.tetap,x-.04,x+.04,-2,-.1,-2.36,-2.28,M.tiang);
+for(let i=0;i<9;i++){const y=-2+(i+1)*.2,x=-.2+i*.25;box(G.tetap,x,x+.27,y-.05,y,-2.35,-1.6,M.balok);}
+for(const z of [-2.35,-1.6])beam(G.tetap,[-.2,-2,z],[2.3,0,z],.08,M.tiang);
+beam(G.tetap,[-.2,-1.1,-2.36],[2.3,.9,-2.36],.06,M.tiang);rail(G.tetap,[2.3,-2.36],[3.33,-2.36],0);rail(G.tetap,[3.33,-2.36],[3.33,-1.5],0);
 // mobil hatchback biru di kolong, ukuran seukuran Aveo: 3,88 x 1,67 x 1,50 m
 {const V=(u,y)=>new THREE.Vector2(u,y), cx=4.4, z0=.4, w=1.67;
  const prism=(pts,wd,m)=>{const o=new THREE.Mesh(new THREE.ExtrudeGeometry(new THREE.Shape(pts.map(a=>V(...a))),{depth:wd,bevelEnabled:false}),m);o.rotation.y=Math.PI/2;o.position.set(X(cx)-wd/2,-2,Z(z0));G.tetap.add(o);};
@@ -124,14 +134,13 @@ for(const z of zs)beam(G.kuda,[0,ry(z)-.08,z],[5.4,ry(z)-.08,z],.12,M.tiang);
 // dinding dengan bukaan
 function wall(g,axis,c,a1,a2,h,holes,m){const put=(u1,u2,y1,y2)=>{if(u2-u1<.01||y2-y1<.01)return;axis==='x'?box(g,u1,u2,y1,y2,c-.04,c+.04,m):box(g,c-.04,c+.04,y1,y2,u1,u2,m)};let u=a1;for(const [h1,h2,y1,y2] of holes){put(u,h1,0,h);put(h1,h2,0,y1);put(h1,h2,y2,h);u=h2;}put(u,a2,0,h);}
 const win=(a,b)=>[a,b,.9,2];
-wall(G.dinding,'x',0,0,2.7,ry(0)-.05,[win(.4,1.4)],M.dinding);
+wall(G.dinding,'x',0,0,5.4,ry(0)-.05,[win(.4,1.4),win(2.8,3.4),[3.9,4.9,0,2.05]],M.dinding);
 wall(G.dinding,'x',10,0,5.4,ry(10)-.05,[win(.5,1.4),[4.1,4.7,1.5,2]],M.dinding);
-wall(G.dinding,'x',1.5,2.7,5.4,ry(1.5)-.05,[[3.5,4.5,0,2.05],win(4.65,5.2)],M.dinding);
-function side(c,holes,a0=0){const V=(u,y)=>new THREE.Vector2(u,y);const sh=new THREE.Shape([V(a0,0),V(10,0),V(10,ry(10)-.05),V(zr,H-.05),V(a0,ry(a0)-.05)]);
+function side(c,holes){const V=(u,y)=>new THREE.Vector2(u,y);const sh=new THREE.Shape([V(0,0),V(10,0),V(10,ry(10)-.05),V(zr,H-.05),V(0,ry(0)-.05)]);
  for(const [a,b,y1,y2] of holes)sh.holes.push(new THREE.Path([V(a,y1),V(b,y1),V(b,y2),V(a,y2)]));
  const w=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:.08,bevelEnabled:false}),M.dinding);w.rotation.y=Math.PI/2;w.position.set(X(c)-.04,0,5);G.dinding.add(w);}
 side(0,[win(1,2.2),win(3.2,4.2),[7.2,7.8,1.5,2],win(8.7,9.7),[7.8,9,2.7,3.4]]);
-side(5.4,[win(2,3),win(4.6,5.8),win(8.3,9.3),[7.8,9,2.7,3.4]],1.5);
+side(5.4,[win(1,2.2),win(4.6,5.8),win(8.3,9.3),[7.8,9,2.7,3.4]]);
 // sekat dalam: satu kamar besar di kanan (tanpa sekat), KM di kiri
 wall(G.lantai,'z',2.7,0,20/3,2.38,[[3.1,4,0,1.95]],M.sekat);
 wall(G.lantai,'x',20/3,1.4,2.7,2.05,[],M.sekat);
@@ -141,7 +150,7 @@ wall(G.lantai,'x',8.3,0,1.4,2.05,[],M.sekat);
 box(G.lantai,.04,1.36,.001,.02,6.71,8.26,M.km);
 box(G.lantai,.1,.6,.02,.6,7.55,8.2,M.beton);box(G.lantai,.15,.55,.02,.35,6.8,7.25,M.putih);
 // ruang tamu: sofa L di kanan
-box(G.lantai,4.65,5.3,0,.42,1.8,4,M.kain);box(G.lantai,4.4,4.65,0,.42,3.4,4,M.kain);box(G.lantai,5.1,5.3,.42,.85,1.8,4,M.kain);box(G.lantai,3.45,4.05,0,.35,2.5,3.3,M.balok);
+box(G.lantai,4.65,5.3,0,.42,.6,2.8,M.kain);box(G.lantai,4.4,4.65,0,.42,2.2,2.8,M.kain);box(G.lantai,5.1,5.3,.42,.85,.6,2.8,M.kain);box(G.lantai,3.55,4.15,0,.35,1.4,2.2,M.balok);
 // kamar di kiri: ranjang utama dan ranjang anak
 box(G.lantai,.1,2,0,.4,.8,2.4,M.kain);box(G.lantai,.2,.5,.4,.5,1,2.2,M.putih);
 box(G.lantai,.1,2,0,.35,5.4,6.4,M.kain);box(G.lantai,.2,.55,.35,.43,5.55,6.25,M.putih);box(G.lantai,.05,.6,0,1.8,3.3,4.4,M.tiang);
@@ -164,11 +173,11 @@ for(const z of [.05-of,0,1,2,3,4,5,5.8,zr,7.5,8.35,9.2,9.95+ob])beam(G.kuda,[-.3
 for(const [a,b,len] of [[-of,zr,8],[zr,10+ob,4]]){const p=new THREE.Mesh(new THREE.BoxGeometry(6,.03,len),M.atap);p.position.set(0,(ry(a)+ry(b))/2+.13,Z((a+b)/2));p.rotation.x=a<zr?TH:-TB;G.atap.add(p);}
 // label
 function label(g,text,x,y,z,s=1){const c=document.createElement('canvas'),k=c.getContext('2d');k.font='600 44px system-ui';c.width=k.measureText(text).width+36;c.height=68;k.font='600 44px system-ui';k.fillStyle='rgba(255,255,255,.92)';k.beginPath();k.roundRect(0,0,c.width,68,16);k.fill();k.fillStyle='#27231d';k.textBaseline='middle';k.fillText(text,18,36);const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false}));sp.scale.set(c.width/68*.34*s,.34*s,1);sp.position.set(X(x),y,Z(z));g.add(sp);}
-label(G.lbl,'Teras',3.9,.5,.7);label(G.lbl,'R. Tamu',3.8,.5,2.6);label(G.lbl,'R. Keluarga',3.6,.5,5);label(G.lbl,'Kamar',1.2,.9,3.6);label(G.lbl,'KM/WC',.75,.9,7.5);label(G.lbl,'R. Makan',2.4,1,8.4);label(G.lbl,'Dapur',4,1.2,9.4);
+label(G.lbl,'Teras',4,.5,-.8);label(G.lbl,'R. Tamu',3.8,.5,1.8);label(G.lbl,'R. Keluarga',3.6,.5,5);label(G.lbl,'Kamar',1.2,.9,3.6);label(G.lbl,'KM/WC',.75,.9,7.5);label(G.lbl,'R. Makan',2.4,1,8.4);label(G.lbl,'Dapur',4,1.2,9.4);
 label(G.lblmz,'Mezanin 5,4 × 3,3',2.7,2.9,8.3);label(G.lblmz,'Tangga',4.9,1.8,7.9,.85);
 label(G.lblmz,'Tiang baris 3: 2,5 m',1.8,4.2,20/3,.8);label(G.lblmz,'Tiang baris 4: 2,1 m',3.6,3.5,10,.8);
 label(G.atap,'Bidang depan 8 m',2.7,ry(3)+.6,3,.85);label(G.atap,'Bidang belakang 4 m',2.7,ry(8.8)+.6,8.8,.85);
-label(G.ukur,'Jalan mobil 2 m',4.4,-1.9,-.9,.85);
+label(G.ukur,'Jalan mobil 2 m',4.4,-1.9,-2.3,.85);
 label(G.ukur,'5,4 m',2.7,0,11);label(G.ukur,'10 m',6.5,0,5);zs.slice(1).forEach((z,i)=>label(G.ukur,'Petak '+(i+1),-1,0,z-5/3,.85));
 
 const on={atap:true,dinding:true};let view='iso';

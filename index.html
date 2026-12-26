@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Denah 3D Rumah Panggung</title>
+<meta name="claude:search" content="Denah 3D interaktif rumah panggung kayu 5,4 x 10 m dengan mezanin di petak belakang. Bisa diputar, diperbesar, dan atap atau dinding disembunyikan. Tersedia juga denah lantai dan mezanin dari atas beserta ukuran.">
+<style>
+:root{--bg:#f4f1ea;--fg:#27231d;--card:#fff;--line:#d8d0c0;--ac:#8a4b1f}
+@media(prefers-color-scheme:dark){:root{--bg:#1b1916;--fg:#eee8dc;--card:#26231e;--line:#433d33;--ac:#e0a069}}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,sans-serif}
+main{max-width:900px;margin:auto;padding:12px}
+h1{font-size:20px;margin:4px 0}h2{font-size:16px;margin:20px 0 6px}
+p{margin:4px 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<h1>Rumah Panggung 5,4 × 10 m</h1>
+<p>Geser untuk memutar, cubit atau scroll untuk zoom.</p>
+<style>
+#bar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:8px;padding:6px 12px}
+button[aria-pressed=true]{background:var(--ac);color:var(--bg);border-color:var(--ac)}
+#view{height:min(68vh,560px);min-height:360px;border:1px solid var(--line);border-radius:12px;overflow:hidden;touch-action:none;background:var(--card)}
+#view canvas{display:block}
+</style>
+<div id="bar">
+<button data-v="iso">Tampak 3D</button><button data-v="lt">Denah lantai</button><button data-v="mz">Denah mezanin</button><button data-v="rg">Rangka</button>
+<button data-t="atap">Atap</button><button data-t="dinding">Dinding</button>
+</div>
+<div id="view"></div>
+<style>
+table{border-collapse:collapse;width:100%}td{border-bottom:1px solid var(--line);padding:5px 4px;vertical-align:top}td:first-child{white-space:nowrap;font-weight:600;padding-right:12px}
+</style>
+<h2>Pembagian ruang lantai utama</h2>
+<table>
+<tr><td>Kiri</td><td>Satu kamar besar (utama + anak, tanpa sekat) ±2,7 × 6,7 m</td></tr>
+<tr><td>Kanan depan</td><td>Ruang tamu, pintu masuk dan tangga depan</td></tr>
+<tr><td>Kanan tengah</td><td>Ruang keluarga, lapang tanpa tangga</td></tr>
+<tr><td>Sisi kanan belakang</td><td>Tangga ke mezanin di sisi dinding kanan, naik ke arah belakang</td></tr>
+<tr><td>Belakang kiri</td><td>KM/WC ±1,4 × 1,6 m di bawah mezanin, ruang makan</td></tr>
+<tr><td>Dinding belakang</td><td>Dapur memanjang di dinding belakang</td></tr>
+<tr><td>Atas</td><td>Mezanin 5,4 × 3,3 m di petak belakang</td></tr>
+</table>
+<h2>Ukuran tiang yang disarankan</h2>
+<table>
+<tr><td>Baris</td><td>Tambahan di atas 2,2 m</td><td>Dari lantai rumah</td><td>Dari tanah</td></tr>
+<tr><td>1 (depan)</td><td>0,3 m</td><td>2,5 m</td><td>4,5 m</td></tr>
+<tr><td>2</td><td>1,9 m</td><td>4,1 m</td><td>6,1 m</td></tr>
+<tr><td>3 (puncak)</td><td>3,5 m</td><td>5,7 m</td><td>7,7 m</td></tr>
+<tr><td>4 (belakang)</td><td>1,9 m</td><td>4,1 m</td><td>6,1 m</td></tr>
+</table>
+<h2>Detail tiang di mezanin</h2>
+<table>
+<tr><td>Tiang (4 batang)</td><td>Dari lantai mezanin</td><td>Dari lantai rumah</td><td>Dari tanah</td></tr>
+<tr><td>Baris 3 (depan mezanin)</td><td>±3,5 m</td><td>±5,7 m</td><td>±7,7 m</td></tr>
+<tr><td>Baris 4 (belakang)</td><td>±1,9 m</td><td>±4,1 m</td><td>±6,1 m</td></tr>
+</table>
+<h2>Ukuran utama (usulan)</h2>
+<table>
+<tr><td>Tiang</td><td>16 batang (4 per baris × 4 baris), jarak 1,8 m ke samping dan ±3,33 m ke belakang, 15 × 15 cm, di atas umpak beton</td></tr>
+<tr><td>Kolong</td><td>2,0 m</td></tr>
+<tr><td>Lantai ke mezanin</td><td>2,2 m (bersih di bawahnya ±2,05 m)</td></tr>
+<tr><td>Atap</td><td>Puncak di tiang baris ke-3. Bidang depan 8 m, belakang 4 m, kemiringan ±26°</td></tr>
+<tr><td>Tinggi tiang dari lantai</td><td>Baris 1 ±2,5 m · baris 2 ±4,1 m · baris 3 ±5,7 m · baris 4 ±4,1 m</td></tr>
+<tr><td>Ruang kepala mezanin</td><td>±3,5 m di tepi depan, ±1,9 m di dinding belakang</td></tr>
+<tr><td>Rangka atap</td><td>Balok melintang di atas tiang, 5 kasau depan-belakang, gording melintang</td></tr>
+</table>
+<p><strong>Penting:</strong> sambungan, ukuran kayu, dan pengaku rangka harus diperiksa tukang berpengalaman atau ahli struktur sebelum dibangun.</p>
+</main>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+const el=document.getElementById('view');
+const scene=new THREE.Scene();
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));el.appendChild(R.domElement);
+const cam=new THREE.PerspectiveCamera(40,1,.1,200);
+const ctl=new OrbitControls(cam,R.domElement);
+scene.add(new THREE.HemisphereLight(0xffffff,0x776655,2.2));
+const sun=new THREE.DirectionalLight(0xffffff,1.4);sun.position.set(8,12,6);scene.add(sun);
+
+const G={};for(const k of ['tetap','dinding','atap','mez','lantai','kuda','lbl','lblmz','ukur']){G[k]=new THREE.Group();scene.add(G[k]);}
+const mat=(c,o={})=>new THREE.MeshLambertMaterial({color:c,...o});
+const M={tiang:mat(0x6e4324),balok:mat(0x8a5a30),lantai:mat(0xc99a63),dinding:mat(0xe3c595,{transparent:true,opacity:.92}),sekat:mat(0xd6b07c),atap:mat(0x9b3f2f,{side:THREE.DoubleSide,transparent:true,opacity:.9}),beton:mat(0x9a9a94),km:mat(0x9fc4cc),putih:mat(0xf3f3ee),gelap:mat(0x45403a),kain:mat(0x5d7f9e)};
+// x: 0..5.4 (lebar), z: 0 = depan .. 10 = belakang, y=0 = lantai rumah
+const X=v=>v-2.7, Z=v=>5-v;
+function box(g,x1,x2,y1,y2,z1,z2,m){const b=new THREE.Mesh(new THREE.BoxGeometry(x2-x1,y2-y1,z2-z1),m);b.position.set(X((x1+x2)/2),(y1+y2)/2,Z((z1+z2)/2));g.add(b);return b;}
+function beam(g,a,b,t,m){const p=new THREE.Vector3(X(a[0]),a[1],Z(a[2])),q=new THREE.Vector3(X(b[0]),b[1],Z(b[2]));const d=q.clone().sub(p);const o=new THREE.Mesh(new THREE.BoxGeometry(t,t,d.length()),m);o.position.copy(p).add(q).multiplyScalar(.5);o.lookAt(q);g.add(o);}
+
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(14,18),mat(0x8d9a6c));ground.rotation.x=-Math.PI/2;ground.position.y=-2.01;G.tetap.add(ground);
+const xs=[0,1.8,3.6,5.4], zs=[0,10/3,20/3,10];
+for(const x of xs)for(const z of zs){box(G.tetap,x-.15,x+.15,-2,-1.8,z-.15,z+.15,M.beton);box(G.tetap,x-.075,x+.075,-1.8,-.05,z-.075,z+.075,M.tiang);}
+for(const x of xs)box(G.tetap,x-.05,x+.05,-.25,-.05,0,10,M.balok);
+for(const z of zs)box(G.tetap,0,5.4,-.25,-.05,z-.05,z+.05,M.balok);
+for(let x=0;x<5.4;x+=.2)box(G.lantai,x+.005,Math.min(x+.195,5.4),-.05,0,0,10,M.lantai);
+// tangga depan
+for(let i=0;i<9;i++){const y=-2+(i+1)*2/9;box(G.tetap,3.8,5,y-.05,y,-2.25+i*.25,-2.0+i*.25,M.balok);}
+for(const x of [3.78,5.02])beam(G.tetap,[x,-2,-2.25],[x,0,0],.08,M.tiang);
+function rail(g,a,b,y){const L=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.ceil(L/.3);for(let i=0;i<=n;i++){const x=a[0]+(b[0]-a[0])*i/n,z=a[1]+(b[1]-a[1])*i/n;box(g,x-.025,x+.025,y,y+.9,z-.025,z+.025,M.balok);}beam(g,[a[0],y+.92,a[1]],[b[0],y+.92,b[1]],.07,M.tiang);}
+// T = lantai mezanin; bubungan H, kemiringan 15 derajat
+const T=2.2, TN=.48, TH=Math.atan(TN), zr=20/3, H=5.7, of=8*Math.cos(TH)-zr, ob=4*Math.cos(TH)-(10-zr);
+const ry=z=>H-Math.abs(z-zr)*TN;
+M.tambah=M.tiang;
+for(const x of xs)for(const z of zs){box(G.tetap,x-.075,x+.075,0,T,z-.075,z+.075,M.tiang);box(G.tetap,x-.065,x+.065,T,ry(z)-.08,z-.065,z+.065,M.tambah);}
+for(const x of [0,5.4])box(G.tetap,x-.06,x+.06,T-.12,T,0,10,M.balok);
+for(const z of [0,10])box(G.tetap,0,5.4,T-.12,T,z-.06,z+.06,M.balok);
+for(const z of zs)beam(G.kuda,[0,ry(z)-.08,z],[5.4,ry(z)-.08,z],.12,M.tiang);
+// dinding dengan bukaan
+function wall(g,axis,c,a1,a2,h,holes,m){const put=(u1,u2,y1,y2)=>{if(u2-u1<.01||y2-y1<.01)return;axis==='x'?box(g,u1,u2,y1,y2,c-.04,c+.04,m):box(g,c-.04,c+.04,y1,y2,u1,u2,m)};let u=a1;for(const [h1,h2,y1,y2] of holes){put(u,h1,0,h);put(h1,h2,0,y1);put(h1,h2,y2,h);u=h2;}put(u,a2,0,h);}
+const win=(a,b)=>[a,b,.9,2];
+wall(G.dinding,'x',0,0,5.4,ry(0)-.05,[win(.4,1.4),win(2.8,3.4),[3.9,4.9,0,2.05]],M.dinding);
+wall(G.dinding,'x',10,0,5.4,ry(10)-.05,[win(.5,1.4),[4.1,4.7,1.5,2]],M.dinding);
+function side(c,holes){const V=(u,y)=>new THREE.Vector2(u,y);const sh=new THREE.Shape([V(0,0),V(10,0),V(10,ry(10)-.05),V(zr,H-.05),V(0,ry(0)-.05)]);
+ for(const [a,b,y1,y2] of holes)sh.holes.push(new THREE.Path([V(a,y1),V(b,y1),V(b,y2),V(a,y2)]));
+ const w=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:.08,bevelEnabled:false}),M.dinding);w.rotation.y=Math.PI/2;w.position.set(X(c)-.04,0,5);G.dinding.add(w);}
+side(0,[win(1,2.2),win(3.2,4.2),[7.2,7.8,1.5,2],win(8.7,9.7),[7.8,9,2.7,3.4]]);
+side(5.4,[win(1,2.2),win(4.6,5.8),win(8.3,9.3),[7.8,9,2.7,3.4]]);
+// sekat dalam: satu kamar besar di kanan (tanpa sekat), KM di kiri
+wall(G.lantai,'z',2.7,0,20/3,2.38,[[3.1,4,0,1.95]],M.sekat);
+wall(G.lantai,'x',20/3,1.4,2.7,2.05,[],M.sekat);
+wall(G.lantai,'z',1.4,20/3,8.3,2.05,[[7.1,7.85,0,1.95]],M.sekat);
+wall(G.lantai,'x',20/3,0,1.4,2.05,[],M.sekat);
+wall(G.lantai,'x',8.3,0,1.4,2.05,[],M.sekat);
+box(G.lantai,.04,1.36,.001,.02,6.71,8.26,M.km);
+box(G.lantai,.1,.6,.02,.6,7.55,8.2,M.beton);box(G.lantai,.15,.55,.02,.35,6.8,7.25,M.putih);
+// ruang tamu: sofa L di kanan
+box(G.lantai,4.65,5.3,0,.42,.6,2.8,M.kain);box(G.lantai,4.4,4.65,0,.42,2.2,2.8,M.kain);box(G.lantai,5.1,5.3,.42,.85,.6,2.8,M.kain);box(G.lantai,3.55,4.15,0,.35,1.4,2.2,M.balok);
+// kamar di kiri: ranjang utama dan ranjang anak
+box(G.lantai,.1,2,0,.4,.8,2.4,M.kain);box(G.lantai,.2,.5,.4,.5,1,2.2,M.putih);
+box(G.lantai,.1,2,0,.35,5.4,6.4,M.kain);box(G.lantai,.2,.55,.35,.43,5.55,6.25,M.putih);box(G.lantai,.05,.6,0,1.8,3.3,4.4,M.tiang);
+// ruang makan dan dapur
+box(G.lantai,1.9,3.3,.7,.75,8.1,8.9,M.balok);for(const x of [2,3.2])for(const z of [8.2,8.8])box(G.lantai,x-.04,x+.04,0,.7,z-.04,z+.04,M.tiang);
+for(const [x,z] of [[2.25,7.75],[2.95,7.75],[2.25,9.25],[2.95,9.25]])box(G.lantai,x-.2,x+.2,0,.45,z-.2,z+.2,M.tiang);
+box(G.lantai,2.6,5.3,0,.85,9.3,9.9,M.gelap);box(G.lantai,3.9,4.5,.85,.87,9.35,9.85,M.beton);box(G.lantai,2.8,3.3,.85,.87,9.4,9.8,M.putih);
+// mezanin di petak belakang
+const m0=20/3;
+const tu=m0+2.4; // ujung atas tangga
+box(G.mez,0,4.55,2.15,2.2,m0,10,M.lantai);box(G.mez,4.55,5.4,2.15,2.2,tu,10,M.lantai);
+for(let i=0;i<=5;i++){const z=m0+i*(10-m0)/5;box(G.mez,0,z<tu?4.55:5.4,2.05,2.15,z-.04,z+.04,M.balok);}
+rail(G.mez,[.04,m0+.03],[5.36,m0+.03],2.2);rail(G.mez,[4.52,m0+.03],[4.52,tu],2.2);box(G.mez,4.51,4.59,2.03,2.17,m0,tu,M.tiang);
+box(G.mez,.4,2.0,2.2,2.4,7.8,9.7,M.kain);box(G.mez,.65,1.75,2.4,2.48,9.3,9.6,M.putih);
+for(let i=0;i<10;i++){const y=(i+1)*.22,z=m0+i*.24;box(G.mez,4.62,5.32,y-.04,y,z,z+.24,M.balok);}
+for(const x of [4.62,5.32])beam(G.mez,[x,0,m0],[x,2.2,tu],.07,M.tiang);
+// kasau (depan-belakang), gording (melintang), dan penutup atap
+for(const x of xs){beam(G.kuda,[x,ry(-of),-of],[x,H,zr],.09,M.balok);beam(G.kuda,[x,H,zr],[x,ry(10+ob),10+ob],.09,M.balok);}
+for(const z of [.05-of,0,1,2,3,4,5,5.8,zr,7.5,8.35,9.2,9.95+ob])beam(G.kuda,[-.3,ry(z)+.07,z],[5.7,ry(z)+.07,z],z===zr?.1:.06,M.tiang);
+for(const [a,b,len] of [[-of,zr,8],[zr,10+ob,4]]){const p=new THREE.Mesh(new THREE.BoxGeometry(6,.03,len),M.atap);p.position.set(0,(ry(a)+ry(b))/2+.13,Z((a+b)/2));p.rotation.x=a<zr?TH:-TH;G.atap.add(p);}
+// label
+function label(g,text,x,y,z,s=1){const c=document.createElement('canvas'),k=c.getContext('2d');k.font='600 44px system-ui';c.width=k.measureText(text).width+36;c.height=68;k.font='600 44px system-ui';k.fillStyle='rgba(255,255,255,.92)';k.beginPath();k.roundRect(0,0,c.width,68,16);k.fill();k.fillStyle='#27231d';k.textBaseline='middle';k.fillText(text,18,36);const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false}));sp.scale.set(c.width/68*.34*s,.34*s,1);sp.position.set(X(x),y,Z(z));g.add(sp);}
+label(G.lbl,'R. Tamu',3.8,.5,1.8);label(G.lbl,'R. Keluarga',3.6,.5,5);label(G.lbl,'Kamar',1.2,.9,3.6);label(G.lbl,'KM/WC',.75,.9,7.5);label(G.lbl,'R. Makan',2.4,1,8.4);label(G.lbl,'Dapur',4,1.2,9.4);
+label(G.lblmz,'Mezanin 5,4 × 3,3',2.7,2.9,8.3);label(G.lblmz,'Tangga',4.9,1.8,7.9,.85);
+label(G.lblmz,'Tiang baris 3: 3,5 m',1.8,4.8,20/3,.8);label(G.lblmz,'Tiang baris 4: 1,9 m',3.6,3.5,10,.8);
+label(G.atap,'Bidang depan 8 m',2.7,ry(3)+.6,3,.85);label(G.atap,'Bidang belakang 4 m',2.7,ry(8.8)+.6,8.8,.85);
+label(G.ukur,'5,4 m',2.7,0,11);label(G.ukur,'10 m',6.5,0,5);zs.slice(1).forEach((z,i)=>label(G.ukur,'Petak '+(i+1),-1,0,z-5/3,.85));
+
+const on={atap:true,dinding:true};let view='iso';
+function apply(){const plan=view==='lt'||view==='mz';
+ G.atap.visible=on.atap&&!plan;G.dinding.visible=on.dinding&&view!=='rg';
+ G.kuda.visible=!plan;G.lantai.visible=view!=='rg';G.mez.visible=view!=='lt';
+ G.lbl.visible=view==='iso'||view==='lt';G.lblmz.visible=view==='iso'||view==='mz';G.ukur.visible=view!=='rg';
+ M.dinding.opacity=plan?1:.92;
+ document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===view));
+ document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',on[b.dataset.t]));}
+function place(){const a=cam.aspect,f=Math.max(1,.95/a);
+ if(view==='lt'||view==='mz'){ctl.target.set(0,0,.3);cam.position.set(0,21*Math.max(1,.75/a),.32);}
+ else{ctl.target.set(0,.6,0);cam.position.set(18.5*f,9*f,9*f);}ctl.update();}
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{view=b.dataset.v;on.atap=view==='iso';on.dinding=view!=='rg';apply();place();});
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{on[b.dataset.t]=!on[b.dataset.t];apply();});
+function size(){const w=el.clientWidth,h=el.clientHeight;R.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();}
+new ResizeObserver(size).observe(el);size();apply();place();
+R.setAnimationLoop(()=>R.render(scene,cam));
+</script>
+</body>
+</html>

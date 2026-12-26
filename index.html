@@ -37,7 +37,7 @@ table{border-collapse:collapse;width:100%}td{border-bottom:1px solid var(--line)
 <h2>Pembagian ruang lantai utama</h2>
 <table>
 <tr><td>Kiri</td><td>Satu kamar besar (utama + anak, tanpa sekat) ±2,7 × 6,7 m</td></tr>
-<tr><td>Kanan depan</td><td>Ruang tamu, pintu masuk dan tangga depan</td></tr>
+<tr><td>Kanan depan</td><td>Teras ±2,7 × 1,5 m, tangga naik dari samping kanan; lalu pintu dan ruang tamu</td></tr>
 <tr><td>Kanan tengah</td><td>Ruang keluarga, lapang tanpa tangga</td></tr>
 <tr><td>Sisi kanan belakang</td><td>Tangga ke mezanin di sisi dinding kanan, naik ke arah belakang</td></tr>
 <tr><td>Belakang kiri</td><td>KM/WC ±1,4 × 1,6 m di bawah mezanin, ruang makan</td></tr>
@@ -60,7 +60,7 @@ table{border-collapse:collapse;width:100%}td{border-bottom:1px solid var(--line)
 </table>
 <h2>Ukuran utama (usulan)</h2>
 <table>
-<tr><td>Tiang</td><td>16 batang (4 per baris × 4 baris), jarak 1,8 m ke samping dan ±3,33 m ke belakang, 15 × 15 cm, di atas umpak beton</td></tr>
+<tr><td>Tiang</td><td>16 batang (4 per baris × 4 baris), jarak ke samping 1,7 + 1,7 + 2,0 m (kanan untuk mobil) dan ±3,33 m ke belakang, 15 × 15 cm, di atas umpak beton</td></tr>
 <tr><td>Kolong</td><td>2,0 m</td></tr>
 <tr><td>Lantai ke mezanin</td><td>2,2 m (bersih di bawahnya ±2,05 m)</td></tr>
 <tr><td>Atap</td><td>Puncak di tiang baris ke-3. Bidang depan 8 m (±18°), belakang 4 m (±7°)</td></tr>
@@ -92,15 +92,27 @@ function box(g,x1,x2,y1,y2,z1,z2,m){const b=new THREE.Mesh(new THREE.BoxGeometry
 function beam(g,a,b,t,m){const p=new THREE.Vector3(X(a[0]),a[1],Z(a[2])),q=new THREE.Vector3(X(b[0]),b[1],Z(b[2]));const d=q.clone().sub(p);const o=new THREE.Mesh(new THREE.BoxGeometry(t,t,d.length()),m);o.position.copy(p).add(q).multiplyScalar(.5);o.lookAt(q);g.add(o);}
 
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(14,18),mat(0x8d9a6c));ground.rotation.x=-Math.PI/2;ground.position.y=-2.01;G.tetap.add(ground);
-const xs=[0,1.8,3.6,5.4], zs=[0,10/3,20/3,10];
+const xs=[0,1.7,3.4,5.4], zs=[0,10/3,20/3,10];
 for(const x of xs)for(const z of zs){box(G.tetap,x-.15,x+.15,-2,-1.8,z-.15,z+.15,M.beton);box(G.tetap,x-.075,x+.075,-1.8,-.05,z-.075,z+.075,M.tiang);}
 for(const x of xs)box(G.tetap,x-.05,x+.05,-.25,-.05,0,10,M.balok);
 for(const z of zs)box(G.tetap,0,5.4,-.25,-.05,z-.05,z+.05,M.balok);
 for(let x=0;x<5.4;x+=.2)box(G.lantai,x+.005,Math.min(x+.195,5.4),-.05,0,0,10,M.lantai);
-// tangga depan
-for(let i=0;i<9;i++){const y=-2+(i+1)*2/9;box(G.tetap,3.8,5,y-.05,y,-2.25+i*.25,-2.0+i*.25,M.balok);}
-for(const x of [3.78,5.02])beam(G.tetap,[x,-2,-2.25],[x,0,0],.08,M.tiang);
+// tangga samping kanan dan bordes di depan pintu teras
 function rail(g,a,b,y){const L=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.ceil(L/.3);for(let i=0;i<=n;i++){const x=a[0]+(b[0]-a[0])*i/n,z=a[1]+(b[1]-a[1])*i/n;box(g,x-.025,x+.025,y,y+.9,z-.025,z+.025,M.balok);}beam(g,[a[0],y+.92,a[1]],[b[0],y+.92,b[1]],.07,M.tiang);}
+box(G.tetap,5.4,6.35,-.1,0,.2,1.2,M.lantai);for(const z of [.25,1.15])box(G.tetap,6.25,6.33,-2,-.1,z-.04,z+.04,M.tiang);
+for(let i=0;i<9;i++){const y=-(i+1)*2/10,z=1.2+i*.25;box(G.tetap,5.45,6.3,y-.05,y,z,z+.27,M.balok);}
+for(const x of [5.45,6.3])beam(G.tetap,[x,-2,3.7],[x,0,1.2],.08,M.tiang);
+beam(G.tetap,[6.3,-1.1,3.7],[6.3,.9,1.2],.06,M.tiang);rail(G.tetap,[6.31,.2],[6.31,1.2],0);rail(G.tetap,[5.4,.23],[6.31,.23],0);
+rail(G.tetap,[2.75,.04],[5.36,.04],0);rail(G.tetap,[5.36,.04],[5.36,.2],0);rail(G.tetap,[5.36,1.25],[5.36,1.5],0);
+// mobil hatchback biru di kolong, ukuran seukuran Aveo: 3,88 x 1,67 x 1,50 m
+{const V=(u,y)=>new THREE.Vector2(u,y), cx=4.4, z0=.4, w=1.67;
+ const prism=(pts,wd,m)=>{const o=new THREE.Mesh(new THREE.ExtrudeGeometry(new THREE.Shape(pts.map(a=>V(...a))),{depth:wd,bevelEnabled:false}),m);o.rotation.y=Math.PI/2;o.position.set(X(cx)-wd/2,-2,Z(z0));G.tetap.add(o);};
+ const biru=mat(0x1560c4),kaca=mat(0x1d2733),ban=mat(0x1c1c1c),lampu=mat(0xf4efd0),merah=mat(0xb02a22);
+ prism([[0,.28],[0,.68],[.18,.8],[1,.98],[1.7,1.47],[2.3,1.5],[3.3,1.43],[3.78,1.02],[3.88,.88],[3.88,.32]],w,biru);
+ prism([[1.18,1],[1.74,1.4],[2.42,1.41],[2.42,1]],w+.02,kaca);prism([[2.52,1],[2.52,1.41],[3.22,1.36],[3.55,1.03]],w+.02,kaca);
+ prism([[1.04,1.02],[1.68,1.46],[1.73,1.45],[1.1,1.01]],w-.2,kaca);
+ for(const u of [.68,3.14])for(const d of [-1,1]){const t=new THREE.Mesh(new THREE.CylinderGeometry(.3,.3,.2,24),ban);t.rotation.z=Math.PI/2;t.position.set(X(cx+d*(w/2-.07)),-1.7,Z(z0+u));G.tetap.add(t);}
+ for(const d of [-1,1]){box(G.tetap,cx+d*.6-.14,cx+d*.6+.14,-1.4,-1.28,z0-.02,z0+.03,lampu);box(G.tetap,cx+d*.65-.1,cx+d*.65+.1,-1.2,-.98,z0+3.86,z0+3.9,merah);box(G.tetap,cx+d*.93-.1,cx+d*.93+.1,-1.02,-.9,z0+1.15,z0+1.3,biru);}}
 // T = lantai mezanin; bubungan H, kemiringan 15 derajat
 const T=2.2, zr=20/3, H=T+2.5, TN=(2.2/zr), TB0=.4/(10-zr), TH=Math.atan(TN), TB=Math.atan(TB0), of=8*Math.cos(TH)-zr, ob=4*Math.cos(TB)-(10-zr);
 const ry=z=>z<zr?H-(zr-z)*TN:H-(z-zr)*TB0;
@@ -112,13 +124,14 @@ for(const z of zs)beam(G.kuda,[0,ry(z)-.08,z],[5.4,ry(z)-.08,z],.12,M.tiang);
 // dinding dengan bukaan
 function wall(g,axis,c,a1,a2,h,holes,m){const put=(u1,u2,y1,y2)=>{if(u2-u1<.01||y2-y1<.01)return;axis==='x'?box(g,u1,u2,y1,y2,c-.04,c+.04,m):box(g,c-.04,c+.04,y1,y2,u1,u2,m)};let u=a1;for(const [h1,h2,y1,y2] of holes){put(u,h1,0,h);put(h1,h2,0,y1);put(h1,h2,y2,h);u=h2;}put(u,a2,0,h);}
 const win=(a,b)=>[a,b,.9,2];
-wall(G.dinding,'x',0,0,5.4,ry(0)-.05,[win(.4,1.4),win(2.8,3.4),[3.9,4.9,0,2.05]],M.dinding);
+wall(G.dinding,'x',0,0,2.7,ry(0)-.05,[win(.4,1.4)],M.dinding);
 wall(G.dinding,'x',10,0,5.4,ry(10)-.05,[win(.5,1.4),[4.1,4.7,1.5,2]],M.dinding);
-function side(c,holes){const V=(u,y)=>new THREE.Vector2(u,y);const sh=new THREE.Shape([V(0,0),V(10,0),V(10,ry(10)-.05),V(zr,H-.05),V(0,ry(0)-.05)]);
+wall(G.dinding,'x',1.5,2.7,5.4,ry(1.5)-.05,[[3.5,4.5,0,2.05],win(4.65,5.2)],M.dinding);
+function side(c,holes,a0=0){const V=(u,y)=>new THREE.Vector2(u,y);const sh=new THREE.Shape([V(a0,0),V(10,0),V(10,ry(10)-.05),V(zr,H-.05),V(a0,ry(a0)-.05)]);
  for(const [a,b,y1,y2] of holes)sh.holes.push(new THREE.Path([V(a,y1),V(b,y1),V(b,y2),V(a,y2)]));
  const w=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:.08,bevelEnabled:false}),M.dinding);w.rotation.y=Math.PI/2;w.position.set(X(c)-.04,0,5);G.dinding.add(w);}
 side(0,[win(1,2.2),win(3.2,4.2),[7.2,7.8,1.5,2],win(8.7,9.7),[7.8,9,2.7,3.4]]);
-side(5.4,[win(1,2.2),win(4.6,5.8),win(8.3,9.3),[7.8,9,2.7,3.4]]);
+side(5.4,[win(2,3),win(4.6,5.8),win(8.3,9.3),[7.8,9,2.7,3.4]],1.5);
 // sekat dalam: satu kamar besar di kanan (tanpa sekat), KM di kiri
 wall(G.lantai,'z',2.7,0,20/3,2.38,[[3.1,4,0,1.95]],M.sekat);
 wall(G.lantai,'x',20/3,1.4,2.7,2.05,[],M.sekat);
@@ -128,7 +141,7 @@ wall(G.lantai,'x',8.3,0,1.4,2.05,[],M.sekat);
 box(G.lantai,.04,1.36,.001,.02,6.71,8.26,M.km);
 box(G.lantai,.1,.6,.02,.6,7.55,8.2,M.beton);box(G.lantai,.15,.55,.02,.35,6.8,7.25,M.putih);
 // ruang tamu: sofa L di kanan
-box(G.lantai,4.65,5.3,0,.42,.6,2.8,M.kain);box(G.lantai,4.4,4.65,0,.42,2.2,2.8,M.kain);box(G.lantai,5.1,5.3,.42,.85,.6,2.8,M.kain);box(G.lantai,3.55,4.15,0,.35,1.4,2.2,M.balok);
+box(G.lantai,4.65,5.3,0,.42,1.8,4,M.kain);box(G.lantai,4.4,4.65,0,.42,3.4,4,M.kain);box(G.lantai,5.1,5.3,.42,.85,1.8,4,M.kain);box(G.lantai,3.45,4.05,0,.35,2.5,3.3,M.balok);
 // kamar di kiri: ranjang utama dan ranjang anak
 box(G.lantai,.1,2,0,.4,.8,2.4,M.kain);box(G.lantai,.2,.5,.4,.5,1,2.2,M.putih);
 box(G.lantai,.1,2,0,.35,5.4,6.4,M.kain);box(G.lantai,.2,.55,.35,.43,5.55,6.25,M.putih);box(G.lantai,.05,.6,0,1.8,3.3,4.4,M.tiang);
@@ -151,10 +164,11 @@ for(const z of [.05-of,0,1,2,3,4,5,5.8,zr,7.5,8.35,9.2,9.95+ob])beam(G.kuda,[-.3
 for(const [a,b,len] of [[-of,zr,8],[zr,10+ob,4]]){const p=new THREE.Mesh(new THREE.BoxGeometry(6,.03,len),M.atap);p.position.set(0,(ry(a)+ry(b))/2+.13,Z((a+b)/2));p.rotation.x=a<zr?TH:-TB;G.atap.add(p);}
 // label
 function label(g,text,x,y,z,s=1){const c=document.createElement('canvas'),k=c.getContext('2d');k.font='600 44px system-ui';c.width=k.measureText(text).width+36;c.height=68;k.font='600 44px system-ui';k.fillStyle='rgba(255,255,255,.92)';k.beginPath();k.roundRect(0,0,c.width,68,16);k.fill();k.fillStyle='#27231d';k.textBaseline='middle';k.fillText(text,18,36);const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false}));sp.scale.set(c.width/68*.34*s,.34*s,1);sp.position.set(X(x),y,Z(z));g.add(sp);}
-label(G.lbl,'R. Tamu',3.8,.5,1.8);label(G.lbl,'R. Keluarga',3.6,.5,5);label(G.lbl,'Kamar',1.2,.9,3.6);label(G.lbl,'KM/WC',.75,.9,7.5);label(G.lbl,'R. Makan',2.4,1,8.4);label(G.lbl,'Dapur',4,1.2,9.4);
+label(G.lbl,'Teras',3.9,.5,.7);label(G.lbl,'R. Tamu',3.8,.5,2.6);label(G.lbl,'R. Keluarga',3.6,.5,5);label(G.lbl,'Kamar',1.2,.9,3.6);label(G.lbl,'KM/WC',.75,.9,7.5);label(G.lbl,'R. Makan',2.4,1,8.4);label(G.lbl,'Dapur',4,1.2,9.4);
 label(G.lblmz,'Mezanin 5,4 × 3,3',2.7,2.9,8.3);label(G.lblmz,'Tangga',4.9,1.8,7.9,.85);
 label(G.lblmz,'Tiang baris 3: 2,5 m',1.8,4.2,20/3,.8);label(G.lblmz,'Tiang baris 4: 2,1 m',3.6,3.5,10,.8);
 label(G.atap,'Bidang depan 8 m',2.7,ry(3)+.6,3,.85);label(G.atap,'Bidang belakang 4 m',2.7,ry(8.8)+.6,8.8,.85);
+label(G.ukur,'Jalan mobil 2 m',4.4,-1.9,-.9,.85);
 label(G.ukur,'5,4 m',2.7,0,11);label(G.ukur,'10 m',6.5,0,5);zs.slice(1).forEach((z,i)=>label(G.ukur,'Petak '+(i+1),-1,0,z-5/3,.85));
 
 const on={atap:true,dinding:true};let view='iso';

@@ -27,8 +27,8 @@ button[aria-pressed=true]{background:var(--ac);color:var(--bg);border-color:var(
 #view canvas{display:block}
 </style>
 <div id="bar">
-<button data-v="iso">Tampak 3D</button><button data-v="lt">Denah lantai</button><button data-v="mz">Denah mezanin</button><button data-v="rg">Rangka</button>
-<button data-t="atap">Atap</button><button data-t="dinding">Dinding</button>
+<button data-v="iso">Tampak 3D</button><button data-v="lt">Denah lantai</button><button data-v="mz">Denah mezanin</button><button data-v="rg">Rangka</button><button data-v="el">Listrik</button><button data-v="tr">Toren</button>
+<button data-t="atap">Atap</button><button data-t="dinding">Dinding</button><button data-t="plafon">Plafon</button><button data-t="listrik">Kabel</button>
 </div>
 <div id="view"></div>
 <style>
@@ -44,6 +44,24 @@ table{border-collapse:collapse;width:100%}td{border-bottom:1px solid var(--line)
 <tr><td>Belakang kiri</td><td>KM/WC ±1,4 × 1,6 m di bawah mezanin, ruang makan</td></tr>
 <tr><td>Dinding belakang</td><td>Dapur memanjang di dinding belakang</td></tr>
 <tr><td>Atas</td><td>Mezanin 5,4 × 3,3 m di petak belakang</td></tr>
+</table>
+<h2>Titik listrik (usulan)</h2>
+<p>Kuning/oranye: lampu dan sakelar. Biru: stop kontak.</p>
+<table>
+<tr><td>Teras</td><td>1 lampu</td></tr>
+<tr><td>Ruang tamu</td><td>1 lampu, 2 stop kontak</td></tr>
+<tr><td>Ruang keluarga</td><td>1 lampu, 1 stop kontak</td></tr>
+<tr><td>Kamar</td><td>2 lampu, 2 stop kontak</td></tr>
+<tr><td>KM/WC</td><td>1 lampu, sakelar di luar, tanpa stop kontak</td></tr>
+<tr><td>Makan dan dapur</td><td>2 lampu, 4 stop kontak</td></tr>
+<tr><td>Mezanin dan tangga</td><td>3 lampu, 2 stop kontak</td></tr>
+<tr><td>Kolong</td><td>2 lampu, 1 stop kontak pompa air</td></tr>
+<tr><td>Pengaman</td><td>Kabel dalam pipa conduit, MCB, ELCB (pengaman arus bocor), dan arde. Dipasang instalatir bersertifikat</td></tr>
+</table>
+<h2>Toren dan septic tank</h2>
+<table>
+<tr><td>Dudukan</td><td>Besi, 4 kaki, tinggi 2 m, 1,8 × 1,8 m, 1 m di belakang rumah sudut kiri. Kaki punya pondasi sendiri</td></tr>
+<tr><td>Kotak cor</td><td>1,5 × 1,5 m, tinggi 1 m, dengan lubang kuras dan pipa udara</td></tr>
 </table>
 <h2>Ukuran tiang yang disarankan</h2>
 <table>
@@ -84,7 +102,7 @@ const ctl=new OrbitControls(cam,R.domElement);
 scene.add(new THREE.HemisphereLight(0xffffff,0x776655,2.2));
 const sun=new THREE.DirectionalLight(0xffffff,1.4);sun.position.set(8,12,6);scene.add(sun);
 
-const G={};for(const k of ['tetap','dinding','atap','mez','lantai','kuda','lbl','lblmz','ukur']){G[k]=new THREE.Group();scene.add(G[k]);}
+const G={};for(const k of ['tetap','dinding','atap','mez','lantai','kuda','lbl','lblmz','ukur','listrik','plafon','lbll']){G[k]=new THREE.Group();scene.add(G[k]);}
 const mat=(c,o={})=>new THREE.MeshLambertMaterial({color:c,...o});
 const M={tiang:mat(0x6e4324),balok:mat(0x8a5a30),lantai:mat(0xc99a63),dinding:mat(0xe3c595,{transparent:true,opacity:.92}),sekat:mat(0xd6b07c),atap:mat(0x9b3f2f,{side:THREE.DoubleSide,transparent:true,opacity:.9}),beton:mat(0x9a9a94),km:mat(0x9fc4cc),putih:mat(0xf3f3ee),gelap:mat(0x45403a),kain:mat(0x5d7f9e)};
 // x: 0..5.4 (lebar), z: 0 = depan .. 10 = belakang, y=0 = lantai rumah
@@ -180,18 +198,76 @@ label(G.atap,'Bidang depan 8 m',2.7,ry(3)+.6,3,.85);label(G.atap,'Bidang belakan
 label(G.ukur,'Jalan mobil 2 m',4.4,-1.9,-2.3,.85);
 label(G.ukur,'5,4 m',2.7,0,11);label(G.ukur,'10 m',6.5,0,5);zs.slice(1).forEach((z,i)=>label(G.ukur,'Petak '+(i+1),-1,0,z-5/3,.85));
 
-const on={atap:true,dinding:true};let view='iso';
-function apply(){const plan=view==='lt'||view==='mz';
+// plafon miring mengikuti atap (di bawah kasau)
+const py=z=>ry(z)-.18;
+{const m=mat(0xf1ece0,{side:THREE.DoubleSide,transparent:true,opacity:.55,depthWrite:false});
+ for(const [a,b] of [[0,zr],[zr,10]]){const o=new THREE.Mesh(new THREE.PlaneGeometry(5.32,Math.hypot(b-a,py(b)-py(a))),m);o.position.set(0,(py(a)+py(b))/2,Z((a+b)/2));o.rotation.x=-Math.PI/2+Math.atan((py(b)-py(a))/(b-a));G.plafon.add(o);}}
+// instalasi listrik
+{const E=G.listrik, basic=c=>new THREE.MeshBasicMaterial({color:c});
+ const kl=basic(0xff8c00), ks=basic(0x1668d8), lamp=basic(0xffe23a), putih=basic(0xffffff), merah=basic(0xd32f2f);
+ const run=(pts,m)=>{for(let i=1;i<pts.length;i++)beam(E,pts[i-1],pts[i],.035,m);};
+ const lampu=(x,y,z)=>{const o=new THREE.Mesh(new THREE.SphereGeometry(.13,16,12),lamp);o.position.set(X(x),y-.1,Z(z));E.add(o);};
+ const c=z=>py(z)-.04, U=2.02;
+ // jalur utama lampu di bawah plafon
+ const trunk=[[2.62,1.8,.08],[2.62,c(0),.08],[2.62,c(zr),zr],[2.62,c(9.9),9.9]];run(trunk,kl);
+ for(const [x,z] of [[4,1.7],[4,4.8],[1.3,1.8],[1.3,4.8],[1.4,8.2],[4,8.2]]){ if(z<zr){run([[2.62,c(z),z],[x,c(z),z]],kl);lampu(x,c(z),z);} }
+ // lampu mezanin (di plafon)
+ for(const x of [1.4,4]){run([[2.62,c(8.4),8.4],[x,c(8.4),8.4]],kl);lampu(x,c(8.4),8.4);}
+ // lampu di bawah lantai mezanin: makan, dapur, KM
+ run([[2.62,c(6.75),6.75],[2.62,U,6.75],[2.62,U,9]],kl);
+ for(const [x,z] of [[2.5,7.8],[3.6,9],[.7,7.5]]){run([[2.62,U,z],[x,U,z]],kl);lampu(x,U,z);}
+ // lampu teras, tangga mezanin
+ run([[2.62,1.95,.08],[2.62,1.93,-.7],[4,1.93,-.7]],kl);lampu(4,1.95,-.7);
+ run([[5.3,c(6.6),6.6],[2.62,c(6.6),6.6]],kl);lampu(5.1,c(6.6),6.6);
+ // lampu kolong
+ run([[2.62,1.8,.08],[2.62,-.28,.08],[2.62,-.28,8.3]],kl);for(const z of [2.5,8.3]){lampu(2.62,-.28,z);}
+ // jalur stop kontak (kabel terpisah)
+ const tr=[[2.78,1.8,.08],[2.78,c(0)-.08,.08],[2.78,c(zr)-.08,zr],[2.78,c(9.9)-.08,9.9]];run(tr,ks);
+ const stop=(x,y,z,side)=>{box(E,x-.07,x+.07,y-.07,y+.07,z-.07,z+.07,putih);box(E,x-.04,x+.04,y-.04,y+.04,z-.09,z+.09,ks);};
+ const turun=(x,z,y,y0)=>{const t=y0??c(z)-.08;run([[2.78,t,z],[x,t,z],[x,y,z]],ks);stop(x,y,z);};
+ turun(5.3,1.2,.4);turun(5.3,4.3,.4);turun(2.8,2.2,.4);turun(.1,.8,.4);turun(.1,4.9,.4);
+ for(const [x,z] of [[5.3,8],[5.3,9.4],[3.2,9.9],[2.8,6.8]]){run([[2.78,U-.06,z],[x,U-.06,z],[x,1.1,z]],ks);stop(x,1.1,z);}
+ run([[2.78,c(6.75),6.75],[2.78,U-.06,6.75],[2.78,U-.06,9.9]],ks);
+ turun(.1,8.8,2.6);turun(5.3,9.6,2.6);
+ run([[2.78,1.8,.08],[3.5,1.8,.08],[3.5,.4,.08]],ks);stop(3.5,.4,.08);
+ // stop kontak pompa air di tiang belakang kiri
+ run([[2.62,-.28,8.3],[2.62,-.32,9.9],[.12,-.32,9.9],[.12,-.8,10.1]],ks);stop(.12,-.8,10.1);
+ // sakelar (tinggi 1,3 m) dan kabel turunnya
+ const sak=(x,y,z,dari)=>{run([dari,[x,dari[1],z],[x,y,z]],kl);box(E,x-.08,x+.08,y-.1,y+.1,z-.05,z+.05,putih);box(E,x-.03,x+.03,y-.05,y+.05,z-.07,z+.07,merah);};
+ sak(3.75,1.3,.08,[2.62,2.2,.08]);sak(5.05,1.3,.08,[2.62,2.3,.08]);
+ sak(2.78,1.3,4.15,[2.62,c(4.15),4.15]);sak(2.62,1.3,2.95,[2.62,c(2.95),2.95]);
+ sak(1.45,1.3,8,[2.62,U,8]);sak(2.62,1.3,6.6,[2.62,c(6.6),6.6]);
+ sak(5.3,1.3,6.6,[2.62,c(6.6),6.6]);sak(5.3,3.5,9,[2.62,c(9),9]);
+ // panel MCB
+ box(E,2.5,2.9,1.6,2,.05,.18,basic(0x555c66));
+ label(G.lbll,'Panel MCB',2.7,2.3,.1,.75);
+}
+// dudukan toren besi + kotak cor septic tank, 1 m di belakang, sudut kiri
+{const besi=mat(0x3f4a55),cor=mat(0xa7a69f),oranye=mat(0xe07b1a),pipa=mat(0x8c8f94);
+ const x1=0,x2=1.8,z1=11,z2=12.8;
+ for(const x of [x1,x2])for(const z of [z1,z2]){box(G.tetap,x-.1,x+.1,-2,-1.9,z-.1,z+.1,cor);box(G.tetap,x-.04,x+.04,-1.9,0,z-.04,z+.04,besi);}
+ for(const y of [-.95,-.08]){for(const z of [z1,z2])beam(G.tetap,[x1,y,z],[x2,y,z],.07,besi);for(const x of [x1,x2])beam(G.tetap,[x,y,z1],[x,y,z2],.07,besi);}
+ for(const z of [z1,z2])beam(G.tetap,[x1,-.95,z],[x2,-.08,z],.04,besi);for(const x of [x1,x2])beam(G.tetap,[x,-.95,z1],[x,-.08,z2],.04,besi);
+ for(let x=.3;x<1.6;x+=.3)beam(G.tetap,[x,-.02,z1],[x,-.02,z2],.07,besi);
+ const t=new THREE.Mesh(new THREE.CylinderGeometry(.55,.55,1.2,28),oranye);t.position.set(X(.9),.62,Z(11.9));G.tetap.add(t);
+ box(G.tetap,.15,1.65,-2,-1,11.15,12.65,cor);box(G.tetap,.3,.8,-1,-.95,11.3,11.8,besi);
+ beam(G.tetap,[1.5,-1,12.45],[1.5,.4,12.45],.07,pipa);
+ beam(G.tetap,[.7,-.05,7.9],[.7,-.6,7.9],.11,pipa);beam(G.tetap,[.7,-.6,7.9],[.7,-1.15,11.2],.11,pipa);
+ label(G.ukur,'Toren di dudukan besi 2 m',.9,1.7,11.9,.85);label(G.ukur,'Septic tank cor 1 m',.9,-1.4,13.1,.85);
+}
+const on={listrik:false,plafon:false,atap:true,dinding:true};let view='iso';
+function apply(){G.listrik.visible=G.lbll.visible=on.listrik;G.plafon.visible=on.plafon;const plan=view==='lt'||view==='mz';
  G.atap.visible=on.atap&&!plan;G.dinding.visible=on.dinding&&view!=='rg';
  G.kuda.visible=!plan;G.lantai.visible=view!=='rg';G.mez.visible=view!=='lt';
  G.lbl.visible=view==='iso'||view==='lt';G.lblmz.visible=view==='iso'||view==='mz';G.ukur.visible=view!=='rg';
- M.dinding.opacity=plan?1:.92;
+ M.dinding.opacity=on.listrik?.22:plan?1:.92;M.dinding.depthWrite=!on.listrik;
  document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===view));
  document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',on[b.dataset.t]));}
 function place(){const a=cam.aspect,f=Math.max(1,.95/a);
+ if(view==='tr'){ctl.target.set(-1.2,-.6,-5.5);cam.position.set(-1.2-6*f,3*f,-5.5-7*f);ctl.update();return;}
  if(view==='lt'||view==='mz'){ctl.target.set(0,0,.3);cam.position.set(0,21*Math.max(1,.75/a),.32);}
  else{ctl.target.set(0,.6,0);cam.position.set(18.5*f,9*f,9*f);}ctl.update();}
-document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{view=b.dataset.v;on.atap=view==='iso';on.dinding=view!=='rg';apply();place();});
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{view=b.dataset.v;on.listrik=view==='el';on.plafon=false;on.atap=view==='iso'||view==='tr';on.dinding=view!=='rg';apply();place();});
 document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{on[b.dataset.t]=!on[b.dataset.t];apply();});
 function size(){const w=el.clientWidth,h=el.clientHeight;R.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();}
 new ResizeObserver(size).observe(el);size();apply();place();

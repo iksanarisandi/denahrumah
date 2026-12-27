@@ -34,6 +34,35 @@ button[aria-pressed=true]{background:var(--ac);color:var(--bg);border-color:var(
 <style>
 table{border-collapse:collapse;width:100%}td{border-bottom:1px solid var(--line);padding:5px 4px;vertical-align:top}td:first-child{white-space:nowrap;font-weight:600;padding-right:12px}
 </style>
+<h2>Gambar kerja dan ukuran detail</h2>
+<p>Semua ukuran dalam meter, diukur dari as ke as tiang. Gambar lebar bisa digeser ke samping.</p>
+<style>.gb{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:10px;margin:6px 0 16px}.gb svg{display:block;width:100%;height:auto}h3{font-size:15px;margin:12px 0 4px}</style>
+<h3>1. Titik tiang, teras, dan toren (dari atas)</h3><div class="gb" id="g1"></div>
+<h3>2. Denah lantai utama</h3><div class="gb" id="g2"></div>
+<h3>3. Tampak samping (tinggi tiang dan balok)</h3><div class="gb" id="g3"></div>
+<h3>4. Tampak depan</h3><div class="gb" id="g4"></div>
+<h3>5. Denah mezanin</h3><div class="gb" id="g5"></div>
+<h2>Daftar kayu dan bahan (perkiraan)</h2>
+<p>Penampang kayu adalah usulan. Panjang belum dilebihkan untuk sambungan (tambah 20–30 cm).</p>
+<table>
+<tr><td>Tiang rumah 15×15 cm</td><td>Dari tanah: 4 × 4,5 m, 4 × 5,6 m, 4 × 6,7 m, 4 × 6,3 m (kurangi 20 cm untuk umpak)</td></tr>
+<tr><td>Tiang teras 15×15 cm</td><td>4 × 1,75 m (kolong) dan 3 × 1,95 m (atas)</td></tr>
+<tr><td>Balok lantai 10×20 cm</td><td>4 × 10 m (memanjang), 4 × 5,4 m (melintang)</td></tr>
+<tr><td>Balok ring di 2,2 m, 8×12 cm</td><td>2 × 10 m, 2 × 5,4 m</td></tr>
+<tr><td>Balok atap 12×12 cm</td><td>4 × 5,4 m (melintang)</td></tr>
+<tr><td>Kasau 8×12 cm</td><td>4 × 8 m (depan), 4 × 4 m (belakang)</td></tr>
+<tr><td>Gording 5×7 cm</td><td>13 × 6 m</td></tr>
+<tr><td>Lantai papan</td><td>Rumah 54 m², teras 8 m², mezanin 16 m²</td></tr>
+<tr><td>Atap seng</td><td>Rumah 72 m² (8 m dan 4 m × lebar 6 m), teras 10 m²</td></tr>
+</table>
+<h2>Pintu, jendela, dan tangga (lebar × tinggi)</h2>
+<table>
+<tr><td>Pintu</td><td>Depan 1,0 × 2,05 · kamar 0,9 × 1,95 · KM 0,75 × 1,95</td></tr>
+<tr><td>Jendela</td><td>5 bh 1,0 × 1,1 · 3 bh 1,2 × 1,1 · 1 bh 0,9 × 1,1 (ambang 0,9 m dari lantai)</td></tr>
+<tr><td>Ventilasi</td><td>2 bh 0,6 × 0,5 · mezanin 2 bh 1,2 × 0,7</td></tr>
+<tr><td>Tangga depan</td><td>Lebar 0,75 · 9 anak tangga, naik 20 cm, injakan 25 cm · bordes 1,05 × 0,9</td></tr>
+<tr><td>Tangga mezanin</td><td>Lebar 0,7 · 10 anak tangga, naik 22 cm, injakan 24 cm · lubang 0,85 × 2,4</td></tr>
+</table>
 <h2>Pembagian ruang lantai utama</h2>
 <table>
 <tr><td>Depan (tambahan)</td><td>Teras 5,4 × 1,5 m, terpisah dari petak utama, atap sendiri; tangga naik dari kiri ke kanan</td></tr>
@@ -90,6 +119,56 @@ table{border-collapse:collapse;width:100%}td{border-bottom:1px solid var(--line)
 </table>
 <p><strong>Penting:</strong> sambungan, ukuran kayu, dan pengaku rangka harus diperiksa tukang berpengalaman atau ahli struktur sebelum dibangun.</p>
 </main>
+<script>
+(()=>{
+const ink='#27231d',red='#a2331f';
+const T=(x,y,t,o='')=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="12" fill="${ink}" ${o}>${t}</text>`;
+const L=(a,b,c,d,col=ink,w=1,o='')=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${col}" stroke-width="${w}" ${o}/>`;
+const R=(x,y,w,h,f='none',st=ink,sw=1)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" stroke="${st}" stroke-width="${sw}"/>`;
+const hd=(a,b,y,t)=>L(a,y,b,y,red)+L(a,y-5,a,y+5,red)+L(b,y-5,b,y+5,red)+T((a+b)/2,y-4,t,`style="fill:${red}"`);
+const vd=(a,b,x,t)=>L(x,a,x,b,red)+L(x-5,a,x+5,a,red)+L(x-5,b,x+5,b,red)+T(x-4,(a+b)/2,t,`style="fill:${red}" transform="rotate(-90 ${x-4} ${(a+b)/2})"`);
+const put=(id,w,h,c,min)=>{const e=document.getElementById(id);e.innerHTML=`<svg viewBox="0 0 ${w} ${h}" ${min?`style="min-width:${min}px"`:''} font-family="system-ui,sans-serif">${c}</svg>`;};
+const xs=[0,1.7,3.4,5.4], zs=[0,10/3,20/3,10];
+// 1 dan 2 dan 5: tampak atas, depan di bawah
+{const k=42,X=x=>80+x*k,Y=z=>670-(z+2.4)*k;let c='';
+ c+=R(X(0),Y(13),2*k,2*k,'#ddd')+T(X(1),Y(12.1),'Kotak cor')+T(X(1),Y(11.7),'2 × 2');
+ c+=R(X(0),Y(10),5.4*k,10*k)+R(X(0),Y(0),5.4*k,1.5*k,'#f3e6cf')+T(X(2.7),Y(-.8),'Teras');
+ c+=R(X(2.3),Y(-1.5),1.05*k,.9*k,'#e6d3ad')+R(X(-.2),Y(-1.6),2.5*k,.75*k,'#e6d3ad')+T(X(1),Y(-2.15),'tangga →');
+ for(const z of [...zs,-1.5])for(const x of xs)c+=R(X(x)-4,Y(z)-4,8,8,'#6e4324');
+ xs.slice(1).forEach((x,i)=>c+=hd(X(xs[i]),X(x),Y(-2.4)+18,['1,7','1,7','2,0'][i]));
+ c+=hd(X(0),X(5.4),Y(-2.4)+42,'5,4');
+ [['1,5',-1.5,0],['3,33',0,10/3],['3,33',10/3,20/3],['3,33',20/3,10],['1,0',10,11],['2,0',11,13]].forEach(([t,a,b])=>c+=vd(Y(b),Y(a),X(5.4)+34,t));
+ c+=vd(Y(10),Y(0),40,'10,0');put('g1',380,725,c);}
+{const k=55,X=x=>50+x*k,Y=z=>600-z*k,W=(a,b,d,e)=>L(X(a),Y(b),X(d),Y(e),ink,4);let c=R(X(0),Y(10),5.4*k,10*k,'#fbf6ea',ink,4);
+ c+=W(2.7,0,2.7,3.1)+W(2.7,4,2.7,20/3)+W(1.4,20/3,2.7,20/3)+W(0,20/3,1.4,20/3)+W(0,8.3,1.4,8.3)+W(1.4,20/3,1.4,7.1)+W(1.4,7.85,1.4,8.3);
+ c+=L(X(3.9),Y(0),X(4.9),Y(0),'#fbf6ea',6)+T(X(4.4),Y(0)-8,'pintu 1,0');
+ c+=R(X(4.62),Y(9.07),.7*k,2.4*k,'#e6d3ad')+T(X(4.97),Y(7.9),'tangga');
+ c+=R(X(2.6),Y(9.9),2.7*k,.6*k,'#ccc')+T(X(3.95),Y(9.5),'dapur 2,7 × 0,6');
+ [[1.35,3.5,'Kamar','2,7 × 6,67'],[4.05,2.6,'R. tamu / keluarga','2,7 × 6,67'],[.7,7.6,'KM','1,4 × 1,63'],[2.9,7.6,'R. makan','± 3,2 × 2,6']].forEach(([x,z,a,b])=>c+=T(X(x),Y(z),a,'font-weight="700"')+T(X(x),Y(z)+15,b));
+ c+=hd(X(0),X(2.7),22,'2,7')+hd(X(2.7),X(5.4),22,'2,7')+hd(X(0),X(5.4),632,'5,4');
+ c+=vd(Y(20/3),Y(0),32,'6,67')+vd(Y(10),Y(20/3),32,'3,33')+vd(Y(8.3),Y(20/3),X(5.4)+28,'1,63');put('g2',390,645,c);}
+{const k=55,X=x=>50+x*k,Y=z=>230-(z-20/3)*k;let c=R(X(0),Y(10),5.4*k,10/3*k,'#fbf6ea',ink,3);
+ c+=R(X(4.55),Y(9.07),.85*k,2.4*k,'#ddd')+T(X(4.97),Y(7.9),'lubang');
+ c+=T(X(2.3),Y(8.4),'Mezanin 5,4 × 3,33','font-weight="700"')+T(X(2.3),Y(8.4)+16,'pagar tinggi 0,9');
+ c+=hd(X(0),X(4.55),24,'4,55')+hd(X(4.55),X(5.4),24,'0,85')+vd(Y(10),Y(20/3),32,'3,33')+vd(Y(9.07),Y(20/3),X(5.4)+28,'2,4');put('g5',390,250,c);}
+// 3: tampak samping, depan di kiri; tinggi dari tanah
+{const k=48,X=z=>110+(z+2.4)*k,Y=h=>420-h*k;const top=[4.5,5.6,6.7,6.3];let c=L(20,Y(0),X(13.4),Y(0),ink,2);
+ zs.forEach((z,i)=>{c+=R(X(z)-4,Y(top[i]),8,top[i]*k,'#c9a06b')+T(X(z),Y(0)+16,'baris '+(i+1))+T(X(z),Y(top[i])-20,top[i].toString().replace('.',',')+' m','font-weight="700"');});
+ c+=L(X(-1.5),Y(2),X(10),Y(2),ink,5)+L(X(0),Y(4.2),X(10),Y(4.2),'#8a5a30',3)+L(X(20/3),Y(4.2),X(10),Y(4.2),ink,5)+T(X(8.4),Y(4.2)-6,'lantai mezanin');
+ zs.slice(1).forEach((z,i)=>{c+=L(X(zs[i]),Y(top[i]),X(z),Y(top[i+1]),'#8a5a30',5)+T((X(zs[i])+X(z))/2,(Y(top[i])+Y(top[i+1]))/2+22,['3,51 m','3,51 m','3,36 m'][i]);});
+ c+=L(X(-.93),Y(4.19),X(20/3),Y(6.7)-8,red,2)+L(X(20/3),Y(6.7)-8,X(10.64),Y(6.22)-8,red,2)+T(X(1.6),Y(6.5),'atap depan 8 m (18°)')+T(X(9),Y(7.4),'atap belakang 4 m (7°)');
+ c+=R(X(-1.5)-3,Y(3.95),6,1.95*k,'#c9a06b')+L(X(-1.7),Y(4),X(0),Y(4.3),red,2)+T(X(-1),Y(4.5),'teras');
+ c+=R(X(11),Y(1),2*k,k,'#ddd')+R(X(11.1),Y(3),1.8*k,2*k)+R(X(11.45),Y(4.2),1.1*k,1.2*k,'#f0a044')+T(X(12),Y(.45),'cor 2 × 1')+T(X(12),Y(1.9),'besi 2 m');
+ c+=vd(Y(2),Y(0),42,'kolong 2,0')+vd(Y(4.2),Y(2),42,'2,2')+vd(Y(4.5),Y(2),82,'2,5');
+ c+=hd(X(-1.5),X(0),465,'1,5');zs.slice(1).forEach((z,i)=>c+=hd(X(zs[i]),X(z),465,'3,33'));c+=hd(X(10),X(11),465,'1,0')+hd(X(11),X(13),465,'2,0');put('g3',860,480,c,860);}
+// 4: tampak depan
+{const k=55,X=x=>60+x*k,Y=h=>300-h*k;let c=L(20,Y(0),380,Y(0),ink,2);
+ for(const x of xs)c+=R(X(x)-4,Y(4.5),8,4.5*k,'#c9a06b');
+ c+=L(X(0),Y(2),X(5.4),Y(2),ink,5)+L(X(0),Y(4.5),X(5.4),Y(4.5),'#8a5a30',5)+R(X(3.9),Y(4.05),k,2.05*k,'#e6d3ad')+T(X(4.4),Y(3),'pintu');
+ c+=R(X(3.55),Y(1.5),1.67*k,1.2*k,'#7ea6e0')+T(X(4.4),Y(.8),'mobil 1,67');
+ xs.slice(1).forEach((x,i)=>c+=hd(X(xs[i]),X(x),330,['1,7','1,7','2,0'][i]));c+=hd(X(0),X(5.4),355,'5,4')+vd(Y(2),Y(0),34,'2,0')+vd(Y(4.5),Y(2),34,'2,5');put('g4',390,365,c);}
+})();
+</script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
 import * as THREE from 'three';

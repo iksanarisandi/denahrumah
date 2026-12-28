@@ -52,7 +52,7 @@ table{border-collapse:collapse;width:100%}td{border-bottom:1px solid var(--line)
 <tr><td>Balok atap 12×12 cm</td><td>4 × 5,4 m (melintang)</td></tr>
 <tr><td>Kasau 8×12 cm</td><td>4 × 8 m (depan), 4 × 4 m (belakang)</td></tr>
 <tr><td>Gording 5×7 cm</td><td>13 × 6 m</td></tr>
-<tr><td>Lantai papan</td><td>Rumah 54 m², teras 8 m², mezanin 16 m²</td></tr>
+<tr><td>Lantai papan</td><td>Rumah 54 m², teras 6 m², mezanin 16 m²</td></tr>
 <tr><td>Atap seng</td><td>Rumah 72 m² (8 m dan 4 m × lebar 6 m), teras 10 m²</td></tr>
 </table>
 <h2>Pintu, jendela, dan tangga (lebar × tinggi)</h2>
@@ -60,7 +60,7 @@ table{border-collapse:collapse;width:100%}td{border-bottom:1px solid var(--line)
 <tr><td>Pintu</td><td>Depan 1,0 × 2,05 · kamar 0,9 × 1,95 · KM 0,75 × 1,95</td></tr>
 <tr><td>Jendela</td><td>5 bh 1,0 × 1,1 · 3 bh 1,2 × 1,1 · 1 bh 0,9 × 1,1 (ambang 0,9 m dari lantai)</td></tr>
 <tr><td>Ventilasi</td><td>2 bh 0,6 × 0,5 · mezanin 2 bh 1,2 × 0,7</td></tr>
-<tr><td>Tangga depan</td><td>Lebar 0,75 · 9 anak tangga, naik 20 cm, injakan 25 cm · bordes 1,05 × 0,9</td></tr>
+<tr><td>Tangga depan</td><td>Di dalam teras, lebar 0,7 · 9 anak tangga, naik 20 cm, injakan 25 cm · tanpa bordes · lubang lantai 0,7 × 3,25</td></tr>
 <tr><td>Tangga mezanin</td><td>Lebar 0,7 · 10 anak tangga, naik 22 cm, injakan 24 cm · lubang 0,85 × 2,4</td></tr>
 </table>
 <h2>Pembagian ruang lantai utama</h2>
@@ -132,8 +132,8 @@ const xs=[0,1.7,3.4,5.4], zs=[0,10/3,20/3,10];
 // 1 dan 2 dan 5: tampak atas, depan di bawah
 {const k=42,X=x=>80+x*k,Y=z=>670-(z+2.4)*k;let c='';
  c+=R(X(0),Y(13),2*k,2*k,'#ddd')+T(X(1),Y(12.1),'Kotak cor')+T(X(1),Y(11.7),'2 × 2');
- c+=R(X(0),Y(10),5.4*k,10*k)+R(X(0),Y(0),5.4*k,1.5*k,'#f3e6cf')+T(X(2.7),Y(-.8),'Teras');
- c+=R(X(2.3),Y(-1.5),1.05*k,.9*k,'#e6d3ad')+R(X(-.2),Y(-1.6),2.5*k,.75*k,'#e6d3ad')+T(X(1),Y(-2.15),'tangga →');
+ c+=R(X(0),Y(10),5.4*k,10*k)+R(X(0),Y(0),5.4*k,1.5*k,'#f3e6cf')+T(X(2.7),Y(-.42),'Teras');
+ c+=R(X(1),Y(-.72),2.25*k,.7*k,'#e6d3ad')+T(X(2.1),Y(-1.2),'tangga →');
  for(const z of [...zs,-1.5])for(const x of xs)c+=R(X(x)-4,Y(z)-4,8,8,'#6e4324');
  xs.slice(1).forEach((x,i)=>c+=hd(X(xs[i]),X(x),Y(-2.4)+18,['1,7','1,7','2,0'][i]));
  c+=hd(X(0),X(5.4),Y(-2.4)+42,'5,4');
@@ -201,17 +201,18 @@ function rail(g,a,b,y){const L=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.ceil(L/.3)
 // teras: tiang, balok, lantai, dan atap sendiri
 for(const x of [0,1.7,3.4,5.4]){box(G.tetap,x-.15,x+.15,-2,-1.8,-1.65,-1.35,M.beton);box(G.tetap,x-.075,x+.075,-1.8,-.05,-1.575,-1.425,M.tiang);}
 for(const z of [-1.5,-.06])box(G.tetap,0,5.4,-.25,-.05,z-.05,z+.05,M.balok);
-for(const x of [0,1.7,3.4,5.4])box(G.tetap,x-.05,x+.05,-.25,-.05,-1.5,0,M.balok);
-box(G.tetap,0,5.4,-.05,0,-1.5,0,M.lantai);
+// lubang tangga di dalam teras: balok tengah dipotong, ditahan balok tepi lubang
+for(const x of [0,3.4,5.4])box(G.tetap,x-.05,x+.05,-.25,-.05,-1.5,0,M.balok);
+box(G.tetap,1.65,1.75,-.25,-.05,-.72,0,M.balok);box(G.tetap,0,3.4,-.25,-.05,-.72,-.62,M.balok);
+box(G.tetap,1.64,1.76,-2,-.25,-.73,-.62,M.tiang);
+box(G.tetap,0,5.4,-.05,0,-.72,0,M.lantai);box(G.tetap,3.25,5.4,-.05,0,-1.5,-.72,M.lantai);
 for(const x of [0,3.4,5.4]){box(G.tetap,x-.055,x+.055,0,1.95,-1.555,-1.445,M.tiang);}
 box(G.tetap,0,5.4,1.9,2,-1.55,-1.45,M.balok);
 {const a=Math.atan(.3/1.7),r=new THREE.Mesh(new THREE.BoxGeometry(5.8,.03,Math.hypot(1.7,.3)),M.atap);r.position.set(0,2.17,Z(-.85));r.rotation.x=a;G.atap.add(r);}
-rail(G.tetap,[.04,-1.46],[2.3,-1.46],0);rail(G.tetap,[3.36,-1.46],[5.36,-1.46],0);rail(G.tetap,[.04,-1.46],[.04,-.05],0);rail(G.tetap,[5.36,-1.46],[5.36,-.05],0);
-// bordes dan tangga (kiri ke kanan)
-box(G.tetap,2.3,3.35,-.1,0,-2.4,-1.5,M.lantai);for(const x of [2.35,3.3])box(G.tetap,x-.04,x+.04,-2,-.1,-2.36,-2.28,M.tiang);
-for(let i=0;i<9;i++){const y=-2+(i+1)*.2,x=-.2+i*.25;box(G.tetap,x,x+.27,y-.05,y,-2.35,-1.6,M.balok);}
-for(const z of [-2.35,-1.6])beam(G.tetap,[-.2,-2,z],[2.3,0,z],.08,M.tiang);
-beam(G.tetap,[-.2,-1.1,-2.36],[2.3,.9,-2.36],.06,M.tiang);rail(G.tetap,[2.3,-2.36],[3.33,-2.36],0);rail(G.tetap,[3.33,-2.36],[3.33,-1.5],0);
+rail(G.tetap,[.04,-1.46],[5.36,-1.46],0);rail(G.tetap,[.04,-.69],[3.22,-.69],0);rail(G.tetap,[.04,-1.46],[.04,-.05],0);rail(G.tetap,[5.36,-1.46],[5.36,-.05],0);
+// tangga masuk ke dalam teras (kiri ke kanan), tanpa bordes
+for(let i=0;i<9;i++){const y=-2+(i+1)*.2,x=1+i*.25;box(G.tetap,x,x+.27,y-.05,y,-1.42,-.72,M.balok);}
+for(const z of [-1.41,-.73])beam(G.tetap,[1,-2,z],[3.25,-.05,z],.08,M.tiang);
 // mobil hatchback biru di kolong, ukuran seukuran Aveo: 3,88 x 1,67 x 1,50 m
 {const V=(u,y)=>new THREE.Vector2(u,y), cx=4.4, z0=.4, w=1.67;
  const prism=(pts,wd,m)=>{const o=new THREE.Mesh(new THREE.ExtrudeGeometry(new THREE.Shape(pts.map(a=>V(...a))),{depth:wd,bevelEnabled:false}),m);o.rotation.y=Math.PI/2;o.position.set(X(cx)-wd/2,-2,Z(z0));G.tetap.add(o);};
